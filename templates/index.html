@@ -1,51 +1,52 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
 
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Chatbot</title>
-        <link rel="stylesheet" href ="style.css"> </head>
-        <body>
-        <div id="box">
-    
-   
-        <!-- Navbar -->
-        <div class="nav">
-            <img src="bird-colorful-gradient-design-vector_343694-2506.avif" class="logo">
-    
-            <div class="nav2">
-                <div class="button">----</div>
-                <div class="button">Home</div>
-                <div class="button">About</div>
-                <div class="button">Login</div>
-            </div>
-        </div>
-    
-        <div class="graph"></div>
-    
-        <div class="content">
-    
-            <!-- Toggle Button -->
-            <div id="chatbot-toggle">💬</div>
-    
-            <!-- Chatbot -->
-            <div id="chatbot">
-                <div class="chat-header">Chatbot Doctor</div>
-    
-                <div class="chat-body" id="chat-body">
-                    <div class="bot-msg">Hi! How can I help you?</div>
-                </div>
-    
-                <div class="chat-input">
-                    <input type="text" id="user-input" placeholder="Type a message...">
-                    <button onclick="sendMessage()">Send</button>
-                </div>
-            </div>
-    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div id="box">
+
+    <!-- Navbar -->
+    <div class="nav">
+        <img src="{{ url_for('static', filename='bird.avif') }}" class="logo">
+
+        <div class="nav2">
+            <div class="button">----</div>
+            <div class="button">Home</div>
+            <div class="button">About</div>
+            <div class="button">Login</div>
         </div>
     </div>
-    
+
+    <div class="graph"></div>
+
+    <div class="content">
+
+        <!-- Toggle Button -->
+        <div id="chatbot-toggle">💬</div>
+
+        <!-- Chatbot -->
+        <div id="chatbot">
+            <div class="chat-header">Chatbot Doctor</div>
+
+            <div class="chat-body" id="chat-body">
+                <div class="bot-msg">Hi! How can I help you?</div>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="user-input" placeholder="Type a message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+    </div>
+</div>
     <script>
         const toggleBtn = document.getElementById("chatbot-toggle");
         const chatbot = document.getElementById("chatbot");
