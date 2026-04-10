@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Chatbot</title>
+        <link rel="stylesheet" href ="style.css"> </head>
+        <body>
+        <div id="box">
+    
+   
+        <!-- Navbar -->
+        <div class="nav">
+            <img src="bird-colorful-gradient-design-vector_343694-2506.avif" class="logo">
+    
+            <div class="nav2">
+                <div class="button">----</div>
+                <div class="button">Home</div>
+                <div class="button">About</div>
+                <div class="button">Login</div>
+            </div>
+        </div>
+    
+        <div class="graph"></div>
+    
+        <div class="content">
+    
+            <!-- Toggle Button -->
+            <div id="chatbot-toggle">💬</div>
+    
+            <!-- Chatbot -->
+            <div id="chatbot">
+                <div class="chat-header">Chatbot Doctor</div>
+    
+                <div class="chat-body" id="chat-body">
+                    <div class="bot-msg">Hi! How can I help you?</div>
+                </div>
+    
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Type a message...">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+    
+        </div>
+    </div>
+    
+    <script>
+        const toggleBtn = document.getElementById("chatbot-toggle");
+        const chatbot = document.getElementById("chatbot");
+    
+        // initially hidden
+        chatbot.style.display = "none";
+    
+        toggleBtn.onclick = () => {
+            chatbot.style.display =
+                chatbot.style.display === "none" ? "flex" : "none";
+        };
+    
+        async function sendMessage() {
+            let input = document.getElementById("user-input");
+            let message = input.value;
+    
+            if (message.trim() === "") return;
+    
+            let chatBody = document.getElementById("chat-body");
+    
+            // user message
+            let userMsg = document.createElement("div");
+            userMsg.className = "user-msg";
+            userMsg.innerText = message;
+            chatBody.appendChild(userMsg);
+    
+            input.value = "";
+    
+            chatBody.scrollTop = chatBody.scrollHeight;
+    
+            try {
+            let res = await fetch("http://127.0.0.1:5000/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: message })
+            });
+    
+                let data = await res.json();
+    
+                // bot reply
+                let botMsg = document.createElement("div");
+                botMsg.className = "bot-msg";
+                botMsg.innerText = data.reply;
+                chatBody.appendChild(botMsg);
+    
+                chatBody.scrollTop = chatBody.scrollHeight;
+    
+            } catch (err) {
+                console.error("ERROR:", err);
+            }
+        }
+    
+        // Enter key support
+        document.getElementById("user-input").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                sendMessage();
+            }
+        });
+    </script>
+    
+    
+    </body>
+    </html>
